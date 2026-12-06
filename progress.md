@@ -1,10 +1,11 @@
 # LeetCode Progress
 
-## Current position (2026-12-04)
+## Current position (2026-12-05)
 
 Mode: targeted review list (normal NeetCode order paused for now).
 Gap: no practice from 11/12 to 12/04. Diagnostic on 12/04: algorithms came back on his own; the slow parts were Python syntax recall and not stating an approach before coding.
-Next: Merge Intervals (approach first) → Subarray Sum Equals K → Valid Parentheses → Exclusive Time of Functions → Top K.
+12/05: new patterns (Merge Intervals, Subarray Sum K, Exclusive Time) needed help on the first try; problems seen before (Valid Parentheses, Top K) were fast and solved on his own.
+Next (12/06): Number of Islands → Evaluate Division → LRU Cache. Cold redos 12/07: Merge Intervals, Subarray Sum K, Exclusive Time, Longest Substring.
 P0 list: Longest Substring, Merge Intervals, Subarray Sum K, Exclusive Time, Group Anagrams, Top K, Number of Islands, LRU Cache.
 P1: Longest Palindromic Substring, Min Swaps to Balance String, Minimize Maximum of Array, Evaluate Division, 3Sum/LL Cycle/Rotated Search recall.
 P2: Beautiful Arrangement, Count Ways To Build Good Strings, Course Schedule II, Asteroid Collision.
@@ -23,11 +24,13 @@ Note: this file was seeded on 2026-11-04 from coach notes plus a repo scan. Exac
 ## Due for review
 
 - Longest Substring Without Repeating Characters: correct but 30–35 min; redo by 12/07 with a 20-minute target
-- Meeting Schedule: explaining why checking adjacent meetings is enough needed the full answer; re-explain before Merge Intervals
+- Subarray Sum Equals K: cold redo 12/07, 20-minute target, no help
+- Merge Intervals: cold redo 12/07, 15-minute target, no help
+- Exclusive Time of Functions: full redo from scratch (heavy help 12/05)
 - Maximum Difference Between Increasing Elements: return-condition fix never confirmed
 - 3Sum: needed multiple rounds of guided debugging
 - Container With Most Water: not reviewed this cycle
-- Top K Frequent Elements, Product of Array Except Self, Longest Consecutive Sequence: reached optimal with guidance
+- Product of Array Except Self, Longest Consecutive Sequence: reached optimal with guidance
 
 ## Arrays & Hashing
 
@@ -37,7 +40,7 @@ Note: this file was seeded on 2026-11-04 from coach notes plus a repo scan. Exac
 | Valid Anagram | Frequency count | pre-11/04 | independent | O(n) / O(1) | — | L4 | — |
 | Two Sum | Hash map complement | pre-11/04 | independent | O(n) / O(n) | — | L4 | — |
 | Group Anagrams | Frequency signature as key | pre-11/04 | independent | O(n·k) / O(n·k) | — | L4 | — |
-| Top K Frequent Elements | Heap → bucket sort | 2026-11-04 | hint (guided questions) | O(n) / O(n) | Didn't see size-k heap or bucket-by-frequency unaided | L3 | 2026-11-07 |
+| Top K Frequent Elements | Bucket sort by frequency | 2026-12-05 | independent (bucket sort, early stop at k) | O(n) / O(n) | Couldn't say why it's O(n), not O(n log n): frequency is bounded, so it can be an array index | L3+ | 2026-12-08 |
 | Encode and Decode Strings | Length-prefix encoding | pre-11/04 | independent (after debugging) | O(n) / O(1) extra | Needed debugging passes | L4 | — |
 | Product of Array Except Self | Prefix/suffix products | pre-11/04 | hint (guided to O(1) space) | O(n) / O(1) extra | Reusing output array for one pass | L3 | 2026-11-05 |
 | Valid Sudoku | Hash sets per row/col/box | pre-11/04 | independent (box index fixed after feedback) | O(1) (fixed 9×9) | Box indexing | L3 | 2026-11-07 |
@@ -64,8 +67,21 @@ Activity 11/11–11/12 (not coached; method unknown): 3Sum submission-12 (clean,
 
 | Problem | Pattern | Last attempt | How solved | Final complexity | Key mistake or missing insight | Level | Next review |
 |---|---|---|---|---|---|---|---|
-| Meeting Schedule (LC 252) | Sort by start, compare adjacent | 2026-12-04 | his own solution, no hints; looked up lambda sort; 10 min | O(n log n) / O(n) sort | Couldn't yet explain why only adjacent meetings need checking (every earlier meeting ends before i-1 starts) | L3 | 2026-12-05 |
-| Merge Intervals | — | not started | — | — | — | — | 2026-12-05 |
+| Meeting Schedule (LC 252) | Sort by start, compare adjacent | 2026-12-04 | his own solution, no hints; looked up lambda sort; 10 min | O(n log n) / O(n) sort | Got the 'why adjacent is enough' argument on 12/05 via the [[1,10],[2,3],[4,5]] counterexample | L3+ | — |
+| Merge Intervals | Sort, extend res[-1] or append | 2026-12-04 | his own approach after a general intervals video; needed help on bug | O(n log n) / O(n) | Compared to intervals[i-1] instead of res[-1] (merged end) | L2–L3 | 2026-12-07 |
+
+## Prefix Sum + Hashing
+
+| Problem | Pattern | Last attempt | How solved | Final complexity | Key mistake or missing insight | Level | Next review |
+|---|---|---|---|---|---|---|---|
+| Subarray Sum Equals K | Running prefix sum + count map {0:1}, look up sum-k | 2026-12-05 | bridge problem (Range Sum Query) + several guided questions | O(n) / O(n) | Sliding window fails with negatives; stored index instead of count; lookup key tot-k | L2–L3 | 2026-12-07 |
+
+## Stack
+
+| Problem | Pattern | Last attempt | How solved | Final complexity | Key mistake or missing insight | Level | Next review |
+|---|---|---|---|---|---|---|---|
+| Valid Parentheses | Stack + closer→opener map | 2026-12-05 | independent, fast | O(n) / O(n) | Didn't list edge cases out loud | L4 | — |
+| Exclusive Time of Functions | Stack of running functions + prev timestamp | 2026-12-05 | heavy help (type not recorded) | — | Map keyed by function id breaks on recursion; time-crediting logic | L1–L2 | 2026-12-06/07 |
 
 ## Bridge problems
 
@@ -73,6 +89,7 @@ Activity 11/11–11/12 (not coached; method unknown): 3Sum submission-12 (clean,
 |---|---|---|---|---|---|---|---|
 | Maximum Difference Between Increasing Elements | Running information | pre-11/04 | linear approach | O(n) / O(1) | Return-condition bug; fix unconfirmed | L3 | due now |
 | Find Pivot Index | Prefix sum | pre-11/04 | independent, optimized to O(1) space | O(n) / O(1) | — | L4 | — |
+| Range Sum Query – Immutable | Prefix array of size n+1 | 2026-12-05 | brute force first; prefix array after one push | O(n) build, O(1) query / O(n) | Didn't use precomputation until asked; explained prefix[0]=0 precisely | L3–L4 | — |
 
 ## Prior exposure (not reviewed this cycle — not mastery)
 
