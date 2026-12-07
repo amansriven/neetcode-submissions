@@ -1,11 +1,12 @@
 # LeetCode Progress
 
-## Current position (2026-12-05)
+## Current position (2026-12-06)
 
 Mode: targeted review list (normal NeetCode order paused for now).
 Gap: no practice from 11/12 to 12/04. Diagnostic on 12/04: algorithms came back on his own; the slow parts were Python syntax recall and not stating an approach before coding.
 12/05: new patterns (Merge Intervals, Subarray Sum K, Exclusive Time) needed help on the first try; problems seen before (Valid Parentheses, Top K) were fast and solved on his own.
-Next (12/06): Number of Islands → Evaluate Division → LRU Cache. Cold redos 12/07: Merge Intervals, Subarray Sum K, Exclusive Time, Longest Substring.
+12/06: Number of Islands (DFS, then BFS rewrite on his own); LRU Cache design worked out with guiding questions, not coded yet; Evaluate Division paused.
+Next (12/07): code LRU Cache first → cold redos: Merge Intervals, Subarray Sum K, Exclusive Time, Longest Substring → P1.
 P0 list: Longest Substring, Merge Intervals, Subarray Sum K, Exclusive Time, Group Anagrams, Top K, Number of Islands, LRU Cache.
 P1: Longest Palindromic Substring, Min Swaps to Balance String, Minimize Maximum of Array, Evaluate Division, 3Sum/LL Cycle/Rotated Search recall.
 P2: Beautiful Arrangement, Count Ways To Build Good Strings, Course Schedule II, Asteroid Collision.
@@ -27,6 +28,7 @@ Note: this file was seeded on 2026-11-04 from coach notes plus a repo scan. Exac
 - Subarray Sum Equals K: cold redo 12/07, 20-minute target, no help
 - Merge Intervals: cold redo 12/07, 15-minute target, no help
 - Exclusive Time of Functions: full redo from scratch (heavy help 12/05)
+- LRU Cache: code it 12/07 from the design (map key→node; doubly linked list by recency; node stores key, val, prev, next)
 - Maximum Difference Between Increasing Elements: return-condition fix never confirmed
 - 3Sum: needed multiple rounds of guided debugging
 - Container With Most Water: not reviewed this cycle
@@ -82,6 +84,19 @@ Activity 11/11–11/12 (not coached; method unknown): 3Sum submission-12 (clean,
 |---|---|---|---|---|---|---|---|
 | Valid Parentheses | Stack + closer→opener map | 2026-12-05 | independent, fast | O(n) / O(n) | Didn't list edge cases out loud | L4 | — |
 | Exclusive Time of Functions | Stack of running functions + prev timestamp | 2026-12-05 | heavy help (type not recorded) | — | Map keyed by function id breaks on recursion; time-crediting logic | L1–L2 | 2026-12-06/07 |
+
+## Graphs
+
+| Problem | Pattern | Last attempt | How solved | Final complexity | Key mistake or missing insight | Level | Next review |
+|---|---|---|---|---|---|---|---|
+| Number of Islands | Grid DFS / BFS, mark visited in place | 2026-12-06 | his own algorithm; refreshed the DFS template; BFS rewrite with deque on his own | O(m·n) / O(m·n) worst | Explained the recursion-depth risk (use BFS/iterative); didn't explain why to mark cells when enqueued; mixed up offset vs coordinate names | L3+ | 2026-12-09 |
+| Evaluate Division (currency conversion) | Weighted graph, path product | 2026-12-06 | paused after realizing rates are an edge list | — | Nodes, edges, reverse-direction weights not worked out yet | L1 | if time |
+
+## Design
+
+| Problem | Pattern | Last attempt | How solved | Final complexity | Key mistake or missing insight | Level | Next review |
+|---|---|---|---|---|---|---|---|
+| LRU Cache | Hash map key→node + doubly linked list | 2026-12-06 | design only, with guiding questions | target O(1) get/put | Didn't see that the map value is the node; node must store its key for eviction | L1–L2 | 2026-12-07 |
 
 ## Bridge problems
 
