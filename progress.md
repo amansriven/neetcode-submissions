@@ -1,12 +1,15 @@
 # LeetCode Progress
 
-## Current position (2026-12-06)
+## Current position (2026-12-09)
 
 Mode: targeted review list (normal NeetCode order paused for now).
 Gap: no practice from 11/12 to 12/04. Diagnostic on 12/04: algorithms came back on his own; the slow parts were Python syntax recall and not stating an approach before coding.
 12/05: new patterns (Merge Intervals, Subarray Sum K, Exclusive Time) needed help on the first try; problems seen before (Valid Parentheses, Top K) were fast and solved on his own.
 12/06: Number of Islands (DFS, then BFS rewrite on his own); LRU Cache design worked out with guiding questions, not coded yet; Evaluate Division paused.
-Next (12/07): code LRU Cache first → cold redos: Merge Intervals, Subarray Sum K, Exclusive Time, Longest Substring → P1.
+12/07 (late night, help not confirmed): LRU Cache coded; Merge Intervals and Subarray Sum K redone correctly.
+12/08: Exclusive Time solved fully cold and explained the +1 off-by-one → L4.
+12/09: Asteroid Collision (unseen): right structure (stack), needed a solution check for the repeated-collision loop; Split the Array: solved on his own in ~2 min.
+Next: Longest Substring 20-min redo; 3043 warm-up.
 P0 list: Longest Substring, Merge Intervals, Subarray Sum K, Exclusive Time, Group Anagrams, Top K, Number of Islands, LRU Cache.
 P1: Longest Palindromic Substring, Min Swaps to Balance String, Minimize Maximum of Array, Evaluate Division, 3Sum/LL Cycle/Rotated Search recall.
 P2: Beautiful Arrangement, Count Ways To Build Good Strings, Course Schedule II, Asteroid Collision.
@@ -27,7 +30,6 @@ Note: this file was seeded on 2026-11-04 from coach notes plus a repo scan. Exac
 - Longest Substring Without Repeating Characters: correct but 30–35 min; redo by 12/07 with a 20-minute target
 - Subarray Sum Equals K: cold redo 12/07, 20-minute target, no help
 - Merge Intervals: cold redo 12/07, 15-minute target, no help
-- Exclusive Time of Functions: full redo from scratch (heavy help 12/05)
 - LRU Cache: code it 12/07 from the design (map key→node; doubly linked list by recency; node stores key, val, prev, next)
 - Maximum Difference Between Increasing Elements: return-condition fix never confirmed
 - 3Sum: needed multiple rounds of guided debugging
@@ -83,7 +85,8 @@ Activity 11/11–11/12 (not coached; method unknown): 3Sum submission-12 (clean,
 | Problem | Pattern | Last attempt | How solved | Final complexity | Key mistake or missing insight | Level | Next review |
 |---|---|---|---|---|---|---|---|
 | Valid Parentheses | Stack + closer→opener map | 2026-12-05 | independent, fast | O(n) / O(n) | Didn't list edge cases out loud | L4 | — |
-| Exclusive Time of Functions | Stack of running functions + prev timestamp | 2026-12-05 | heavy help (type not recorded) | — | Map keyed by function id breaks on recursion; time-crediting logic | L1–L2 | 2026-12-06/07 |
+| Exclusive Time of Functions | Stack of running functions + prev timestamp | 2026-12-08 | fully cold, no help (heavy help on 12/05 first try) | O(L) / O(L) | Explained both +1s correctly (start = beginning of unit, end = end of unit) | L4 | — |
+| Asteroid Collision | Stack; keep colliding while top is right-moving and incoming is left-moving | 2026-12-09 | own stack structure; checked a solution for the repeated-collision loop | O(n) / O(n) | Popped the wrong asteroid first; handled only one collision per asteroid | L2 | redo |
 
 ## Graphs
 
@@ -97,6 +100,12 @@ Activity 11/11–11/12 (not coached; method unknown): 3Sum submission-12 (clean,
 | Problem | Pattern | Last attempt | How solved | Final complexity | Key mistake or missing insight | Level | Next review |
 |---|---|---|---|---|---|---|---|
 | LRU Cache | Hash map key→node + doubly linked list | 2026-12-06 | design only, with guiding questions | target O(1) get/put | Didn't see that the map value is the node; node must store its key for eviction | L1–L2 | 2026-12-07 |
+
+## Easy warm-ups
+
+| Problem | Pattern | Last attempt | How solved | Final complexity | Key mistake or missing insight | Level | Next review |
+|---|---|---|---|---|---|---|---|
+| Split the Array (3046) | Frequency count ≤ 2 | 2026-12-09 | independent, ~2 min | O(n) / O(n) | Explained why it's necessary, not why it's sufficient | L4 | — |
 
 ## Bridge problems
 
